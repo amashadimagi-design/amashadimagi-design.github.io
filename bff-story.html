@@ -1,0 +1,463 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story 💜🌷</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background-color: #f3e6ff;
+            font-family: 'Arial', 'Helvetica', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        /* 🌷🌷🌷 TULIP RAIN - FIXED BACKGROUND 🌷🌷🌷 */
+        .tulip-rain-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .falling-tulip {
+            position: absolute;
+            font-size: 28px;
+            opacity: 0.6;
+            animation: fall linear infinite;
+            text-shadow: 0 0 8px #d9b3ff;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0.7; }
+            100% { transform: translateY(110vh) rotate(720deg); opacity: 0.2; }
+        }
+
+        .tulip-small { font-size: 22px; }
+        .tulip-medium { font-size: 32px; }
+        .tulip-large { font-size: 42px; }
+        .tulip-purple-light { color: #b380ff; }
+        .tulip-purple { color: #8a2be2; }
+        .tulip-purple-dark { color: #4b0082; }
+        .tulip-pink { color: #dda0dd; }
+
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            min-height: 100vh;
+            padding: 40px 0;
+            position: relative;
+            z-index: 100;
+        }
+
+        .story-card {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 70px;
+            padding: 60px 50px;
+            max-width: 800px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 30px 60px rgba(138, 43, 226, 0.3);
+            border: 5px solid #d8b4ff;
+            position: relative;
+            z-index: 100;
+            animation: fadeIn 1s ease;
+            margin: 30px auto;
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 📸 PHOTO FRAME - YOU CAN PUT YOUR IMAGE HERE! 📸 */
+        .photo-frame {
+            width: 280px;
+            height: 280px;
+            margin: 20px auto 40px;
+            border-radius: 30px;
+            background: linear-gradient(145deg, #ffffff, #f3e6ff);
+            box-shadow: 0 20px 35px rgba(138, 43, 226, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 8px solid white;
+            outline: 4px dashed #8a2be2;
+            outline-offset: 5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* THIS IS WHERE YOUR IMAGE GOES! */
+        .your-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;  /* This makes the image fit perfectly */
+            border-radius: 25px;
+            display: block;
+        }
+
+        /* If you haven't added the image yet, show this placeholder */
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(145deg, #ffe6f0, #f3e6ff);
+            color: #8a2be2;
+            font-size: 80px;
+            text-align: center;
+        }
+
+        .photo-placeholder span {
+            font-size: 30px;
+            margin-top: 10px;
+            color: #4b0082;
+        }
+
+        .question-text {
+            font-size: 36px;
+            color: #663399;
+            margin-bottom: 20px;
+            font-style: italic;
+            font-weight: bold;
+        }
+
+        .story-title {
+            font-size: 48px;
+            color: #4b0082;
+            margin: 20px 0 30px;
+            font-weight: 900;
+            text-shadow: 2px 2px 0 #f0e6ff;
+            line-height: 1.3;
+        }
+
+        .story-content {
+            font-size: 28px;
+            color: #4b0082;
+            line-height: 1.7;
+            text-align: left;
+            margin: 40px 0;
+            padding: 0 20px;
+        }
+
+        .opposites-section {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 30px;
+            border-radius: 50px;
+            margin: 30px 0;
+            border-left: 10px solid #8a2be2;
+            border-right: 10px solid #dda0dd;
+            box-shadow: 0 10px 30px rgba(138, 43, 226, 0.1);
+        }
+
+        .opposite-line {
+            font-size: 26px;
+            margin: 18px 0;
+            color: #4b0082;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .opposite-icon {
+            font-size: 35px;
+            min-width: 50px;
+        }
+
+        .surprise {
+            font-size: 55px;
+            color: #8a2be2;
+            margin: 30px 0 20px;
+            animation: sparkle 1.5s infinite;
+            font-weight: bold;
+        }
+
+        @keyframes sparkle {
+            0% { text-shadow: 0 0 5px gold; }
+            50% { text-shadow: 0 0 20px gold, 0 0 30px #ffd700; }
+            100% { text-shadow: 0 0 5px gold; }
+        }
+
+        .from-to {
+            font-size: 32px;
+            color: #4b0082;
+            margin: 25px 0;
+            font-style: italic;
+            background: linear-gradient(145deg, #fff0f5, #f9e6ff);
+            padding: 20px;
+            border-radius: 50px;
+        }
+
+        .dare-line {
+            font-size: 45px;
+            color: #8a2be2;
+            margin: 35px 0;
+            font-weight: 900;
+            animation: dare 2s infinite;
+            text-shadow: 2px 2px 0 white;
+        }
+
+        @keyframes dare {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); color: #4b0082; }
+        }
+
+        .love-message {
+            font-size: 48px;
+            color: #8a2be2;
+            margin: 50px 0 30px;
+            font-weight: bold;
+            line-height: 1.4;
+            animation: heartbeat 2s infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            30% { transform: scale(1.05); }
+            50% { transform: scale(1.02); }
+            70% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+
+        .achchii {
+            font-size: 40px;
+            color: #663399;
+            background: rgba(255, 215, 215, 0.2);
+            padding: 20px;
+            border-radius: 60px;
+            border: 3px dashed #b37bff;
+            margin: 30px 0;
+        }
+
+        .from-signature {
+            margin-top: 70px;
+            padding-top: 40px;
+            border-top: 3px dashed #d8b4ff;
+            font-size: 36px;
+            color: #4b0082;
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        .curly-hair {
+            font-size: 45px;
+            color: #8a2be2;
+            margin: 20px 0;
+            animation: curl 3s infinite;
+        }
+
+        @keyframes curl {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(3deg); }
+            75% { transform: rotate(-3deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        .bye-bye {
+            font-size: 55px;
+            color: #4b0082;
+            margin: 40px 0 20px;
+            animation: wave 2s infinite;
+        }
+
+        @keyframes wave {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(15deg); }
+            75% { transform: rotate(-15deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        .btn {
+            padding: 20px 60px;
+            font-size: 32px;
+            border: none;
+            border-radius: 80px;
+            cursor: pointer;
+            font-weight: bold;
+            background: linear-gradient(145deg, #8a2be2, #9b4de0);
+            color: white;
+            box-shadow: 0 12px 0 #4b0082, 0 15px 30px rgba(0,0,0,0.3);
+            transition: all 0.2s;
+            border: 4px solid white;
+            margin: 50px 0 30px;
+            animation: glow 2s infinite;
+        }
+
+        @keyframes glow {
+            0% { box-shadow: 0 12px 0 #4b0082, 0 15px 30px rgba(138,43,226,0.3); }
+            50% { box-shadow: 0 12px 0 #4b0082, 0 20px 50px rgba(138,43,226,0.6); }
+            100% { box-shadow: 0 12px 0 #4b0082, 0 15px 30px rgba(138,43,226,0.3); }
+        }
+
+        .btn:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 0 #4b0082, 0 20px 40px rgba(138,43,226,0.5);
+        }
+
+        @media (max-width: 600px) {
+            .story-card { padding: 40px 25px; }
+            .story-title { font-size: 40px; }
+            .story-content { font-size: 24px; }
+            .opposite-line { font-size: 22px; }
+            .dare-line { font-size: 36px; }
+            .love-message { font-size: 38px; }
+            .photo-frame { width: 220px; height: 220px; }
+        }
+    </style>
+</head>
+<body>
+    <div id="tulipRain" class="tulip-rain-container"></div>
+
+    <div class="main-container">
+        <div class="story-card">
+
+            <!-- 📸 YOUR PHOTO GOES HERE! 📸 -->
+            <div class="photo-frame">
+                 <img src="img1.jpeg" class="your-photo">
+
+
+            </div>
+
+            <div class="question-text">
+                "When people ask,
+            </div>
+
+            <div class="story-title">
+                “So how did you two became best friends?”
+            </div>
+
+            <div class="story-content">
+                <div style="font-size: 40px; margin-bottom: 30px; color: #8a2be2;">
+                    Honestly...? I have No idea...
+                </div>
+
+                <div style="font-size: 32px; margin-bottom: 40px; color: #663399;">
+                    We had nothing in common.<br>
+                    We were complete opposites.
+                </div>
+
+                <div class="opposites-section">
+                    <div class="opposite-line">
+                        <span class="opposite-icon"></span> I was the chatterbox, you were a quiet one..
+                    </div>
+                    <div class="opposite-line">
+                        <span class="opposite-icon"></span> I roamed around the school, you sat in a corner reading a book..
+                    </div>
+                    <div class="opposite-line">
+                        <span class="opposite-icon"></span> I talked to everyone, you kept to a small, trusted circle..
+                    </div>
+                    <div class="opposite-line">
+                        <span class="opposite-icon"></span> I treated everyone the same, you made special people feel special..
+                    </div>
+                    <div class="opposite-line">
+                        <span class="opposite-icon"></span> I was a free spirit, you carried things close to your heart..
+                    </div>
+                </div>
+
+                <div class="surprise">
+                    But life said, “SURPRISE…”
+                </div>
+
+                <div style="font-size: 32px; margin: 30px 0; color: #4b0082;">
+                    And pushed us toward each other,<br>
+                    until we became inseparable.
+                </div>
+
+                <div class="from-to">
+                    From<br>
+                    <span style="font-size: 35px;">“Heyy what are you doing here?”</span>
+                </div>
+
+                <div class="dare-line">
+                    to<br>
+                    “Try leaving me… I dare you.”
+                </div>
+            </div>
+
+            <div class="love-message">
+                "Hope you know how much you mean to me achchii!!<br>
+                <br>
+                I luv uuu" 💜🌷
+            </div>
+
+            <div class="achchii">
+                💜 forever and always 💜
+            </div>
+
+            <div class="from-signature">
+                From your loving, caring,<br>
+                <span style="font-size: 45px;">the sweetest, prettiest,</span><br>
+                <span class="curly-hair">curly hair.. </span>
+            </div>
+
+            <div class="bye-bye">
+                Bye Byee 👋👋
+            </div>
+
+            <button class="btn" onclick="window.location.href='index.html'">
+                Did you like this?? Wanna go again? 🙂‍↕️🙂‍↕️
+            </button>
+
+            <div style="margin-top: 30px; font-size: 24px; color: #9370db;">
+                Hope you loved this.. 💜
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function createTulipRain() {
+            const container = document.getElementById('tulipRain');
+
+            const tulips = ['🌷', '🌸', '🌹', '🌷', '🌸', '💐', '🌼', '🌸', '🪻', '🌷'];
+            const sizes = ['tulip-small', 'tulip-medium', 'tulip-large'];
+            const colors = ['tulip-purple-light', 'tulip-purple', 'tulip-purple-dark', 'tulip-pink'];
+
+            for (let i = 0; i < 60; i++) {
+                createTulip();
+            }
+
+            setInterval(createTulip, 300);
+
+            function createTulip() {
+                const tulip = document.createElement('div');
+                tulip.className = 'falling-tulip';
+                tulip.innerHTML = tulips[Math.floor(Math.random() * tulips.length)];
+                tulip.classList.add(sizes[Math.floor(Math.random() * sizes.length)]);
+                tulip.classList.add(colors[Math.floor(Math.random() * colors.length)]);
+                tulip.style.left = Math.random() * 100 + '%';
+                tulip.style.animationDelay = Math.random() * -20 + 's';
+                tulip.style.animationDuration = (Math.random() * 9 + 6) + 's';
+                container.appendChild(tulip);
+
+                setTimeout(() => {
+                    tulip.remove();
+                }, 20000);
+            }
+        }
+
+        window.onload = function() {
+            createTulipRain();
+        };
+    </script>
+</body>
+</html>

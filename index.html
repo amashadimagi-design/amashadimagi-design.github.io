@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Bestie 💜🌷</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background-color: #f3e6ff;  /* Light purple */
+            font-family: 'Arial', 'Helvetica', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;  /* Prevents scrolling - keeps rain effect contained */
+        }
+
+        /* 🌷🌷🌷 TULIP RAIN CONTAINER - FILLS ENTIRE PAGE! 🌷🌷🌷 */
+        .tulip-rain-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;  /* So clicks go through to buttons */
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        /* Individual falling tulips */
+        .falling-tulip {
+            position: absolute;
+            font-size: 28px;
+            opacity: 0.7;
+            animation: fall linear infinite;
+            color: #8a2be2;
+            text-shadow: 0 0 5px #d9b3ff;
+            z-index: 1;
+        }
+
+        /* Different sizes for variety */
+        .tulip-small { font-size: 22px; opacity: 0.5; }
+        .tulip-medium { font-size: 32px; opacity: 0.7; }
+        .tulip-large { font-size: 42px; opacity: 0.6; }
+
+        /* Different colors - purple variations! */
+        .tulip-purple-light { color: #b380ff; }
+        .tulip-purple { color: #8a2be2; }
+        .tulip-purple-dark { color: #4b0082; }
+        .tulip-pink { color: #dda0dd; }
+
+        /* Falling animation */
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0.2;
+            }
+        }
+
+        /* Card stays on top of rain */
+        .card {
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(128, 0, 128, 0.3);
+            border: 3px solid rgba(200, 150, 255, 0.7);
+            position: relative;
+            z-index: 100;  /* Above the rain */
+            margin: 20px;
+        }
+
+        .quote {
+            font-size: 28px;
+            color: #4b0082;
+            margin-bottom: 20px;
+            font-weight: bold;
+            line-height: 1.4;
+        }
+
+        .question {
+            font-size: 36px;
+            color: #8a2be2;
+            margin: 30px 0;
+            font-weight: bold;
+            text-shadow: 1px 1px 0 white;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 26px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-yes {
+            background-color: #8a2be2;
+            color: white;
+            box-shadow: 0 6px 0 #4b0082;
+            border: 2px solid white;
+        }
+
+        .btn-yes:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 0 #4b0082;
+        }
+
+        .btn-no {
+            background-color: #d3d3d3;
+            color: #555;
+            box-shadow: 0 6px 0 #a9a9a9;
+            position: relative;
+        }
+
+        .btn-no:hover {
+            background-color: #c0c0c0;
+        }
+
+        .no-message {
+            display: none;
+            margin-top: 30px;
+            padding: 25px;
+            background: linear-gradient(145deg, rgba(255, 230, 240, 0.9), rgba(230, 210, 255, 0.9));
+            border-radius: 30px;
+            border: 3px dashed #8a2be2;
+            color: #4b0082;
+            font-size: 24px;
+            font-weight: bold;
+            backdrop-filter: blur(4px);
+        }
+
+        .no-message.show {
+            display: block;
+            animation: popIn 0.3s ease;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .small-note {
+            margin-top: 15px;
+            font-size: 20px;
+            color: #9370db;
+            font-style: italic;
+        }
+
+        /* Extra sparkles */
+        .sparkle {
+            position: absolute;
+            font-size: 15px;
+            opacity: 0.6;
+            animation: sparkle 2s infinite alternate;
+            color: #ffd700;
+        }
+
+        @keyframes sparkle {
+            0% { opacity: 0.2; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+    </style>
+</head>
+<body>
+    <!-- 🌷🌷🌷 TULIP RAIN - 50+ TULIPS FALLING CONTINUOUSLY! 🌷🌷🌷 -->
+    <div id="tulipRain" class="tulip-rain-container"></div>
+
+    <div class="card">
+        <div class="quote">
+             Hiii achchii.. here I am your beautiful, sweet, caring, loving best friend, doing her best friend duties!!! 💜💜
+        </div>
+
+        <div class="question">
+            So you wanna continue??
+        </div>
+
+        <div class="buttons">
+            <button class="btn btn-yes" onclick="window.location.href='yes-page.html'">YES 🤗</button>
+            <button class="btn btn-no" onclick="showNoMessage()">NO 🤨</button>
+        </div>
+
+        <div id="noMessage" class="no-message">
+            Huhh gotcha.. You think you have a choice?? noo gurlll just click YES already..
+            <div class="small-note">(There is a big yes button can't you see!) 🤨</div>
+        </div>
+    </div>
+
+    <script>
+        // 🌷🌷🌷 TULIP RAIN MAKER - CREATES ENDLESS FALLING TULIPS! 🌷🌷🌷
+        function createTulipRain() {
+            const container = document.getElementById('tulipRain');
+
+            // Different tulip emojis and purple flowers!
+            const tulips = ['🌷', '🌸', '🌹', '🌷', '🌸', '💐', '🌼', '🌸', '🪻', '🌷'];
+
+            // Colors are already in CSS classes, but we can add more variety!
+            const sizes = ['tulip-small', 'tulip-medium', 'tulip-large'];
+            const colors = ['tulip-purple-light', 'tulip-purple', 'tulip-purple-dark', 'tulip-pink'];
+
+            // Create 60 tulips initially - FILLS THE ENTIRE PAGE!
+            for (let i = 0; i < 60; i++) {
+                createTulip();
+            }
+
+            // Keep adding tulips every 300ms so it NEVER stops raining!
+            setInterval(createTulip, 300);
+
+            function createTulip() {
+                const tulip = document.createElement('div');
+                tulip.className = 'falling-tulip';
+
+                // Random tulip emoji
+                tulip.innerHTML = tulips[Math.floor(Math.random() * tulips.length)];
+
+                // Random size class
+                tulip.classList.add(sizes[Math.floor(Math.random() * sizes.length)]);
+
+                // Random color class
+                tulip.classList.add(colors[Math.floor(Math.random() * colors.length)]);
+
+                // Random starting position (left side)
+                tulip.style.left = Math.random() * 100 + '%';
+
+                // Random delay so they don't all fall together
+                tulip.style.animationDelay = Math.random() * -20 + 's';
+
+                // Random duration between 6-15 seconds (slower = more dreamy!)
+                tulip.style.animationDuration = (Math.random() * 9 + 6) + 's';
+
+                container.appendChild(tulip);
+
+                // Remove tulip after it falls to prevent too many elements
+                setTimeout(() => {
+                    tulip.remove();
+                }, 20000);
+            }
+        }
+
+        // Start the rain when page loads!
+        window.onload = function() {
+            createTulipRain();
+        };
+
+        function showNoMessage() {
+            document.getElementById('noMessage').classList.add('show');
+
+            // Add 5 extra tulips as a little "punishment" for clicking NO 😂
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const container = document.getElementById('tulipRain');
+                    const extraTulip = document.createElement('div');
+                    extraTulip.className = 'falling-tulip tulip-large';
+                    extraTulip.innerHTML = '🌷';
+                    extraTulip.style.left = Math.random() * 100 + '%';
+                    extraTulip.style.animationDuration = '4s';
+                    container.appendChild(extraTulip);
+                    setTimeout(() => extraTulip.remove(), 5000);
+                }, i * 100);
+            }
+        }
+    </script>
+</body>
+</html>

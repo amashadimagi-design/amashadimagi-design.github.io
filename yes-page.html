@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will you be my Valentine? 💜🌷</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background-color: #f3e6ff;
+            font-family: 'Arial', 'Helvetica', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;  /* CHANGED: allows content to expand */
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow-y: auto;  /* FIXED: allows scrolling! */
+            overflow-x: hidden;
+        }
+
+        /* 🌷🌷🌷 TULIP RAIN - FIXED POSITION SO IT DOESN'T SCROLL AWAY */
+        .tulip-rain-container {
+            position: fixed;  /* FIXED: stays in place while scrolling */
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .falling-tulip {
+            position: absolute;
+            font-size: 28px;
+            opacity: 0.7;
+            animation: fall linear infinite;
+            text-shadow: 0 0 5px #d9b3ff;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0.8; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0.2; }
+        }
+
+        .tulip-small { font-size: 22px; opacity: 0.5; }
+        .tulip-medium { font-size: 32px; opacity: 0.7; }
+        .tulip-large { font-size: 42px; opacity: 0.6; }
+        .tulip-purple-light { color: #b380ff; }
+        .tulip-purple { color: #8a2be2; }
+        .tulip-purple-dark { color: #4b0082; }
+        .tulip-pink { color: #dda0dd; }
+
+        /* CHANGED: card now allows scrolling inside if needed */
+        .card {
+            background-color: rgba(255, 255, 255, 0.95);  /* More opaque for readability */
+            backdrop-filter: blur(8px);
+            border-radius: 50px;
+            padding: 50px;
+            max-width: 700px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(138, 43, 226, 0.3);
+            border: 4px solid #d8b4ff;
+            position: relative;
+            z-index: 100;
+            animation: popIn 0.6s ease;
+            margin: 30px auto;  /* Added margin for spacing */
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .yay {
+            font-size: 60px;
+            color: #8a2be2;
+            margin-bottom: 20px;
+            animation: bounce 1s infinite;
+            text-shadow: 2px 2px 0 #f0e6ff;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .valentine-question {
+            font-size: 40px;
+            color: #4b0082;
+            margin: 30px 0;
+            line-height: 1.4;
+            font-weight: bold;
+        }
+
+        .heart-decoration {
+            font-size: 50px;
+            margin: 20px 0;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 18px 50px;
+            font-size: 30px;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s;
+            border: 3px solid white;
+        }
+
+        .btn-yes {
+            background: linear-gradient(145deg, #8a2be2, #9b4de0);
+            color: white;
+            box-shadow: 0 10px 0 #4b0082, 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-yes:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 0 #4b0082, 0 15px 25px rgba(0,0,0,0.2);
+        }
+
+        .btn-no {
+            background-color: #d3d3d3;
+            color: #555;
+            box-shadow: 0 10px 0 #a9a9a9;
+        }
+
+        .btn-no:hover {
+            background-color: #c0c0c0;
+        }
+
+        /* FIXED: No message now shows properly with scrolling */
+        .no-message {
+            display: none;
+            margin-top: 40px;
+            padding: 35px;
+            background: linear-gradient(145deg, #fff0f5, #f3e6ff);
+            border-radius: 40px;
+            border: 4px dashed #8a2be2;
+            color: #4b0082;
+            font-size: 28px;
+            font-weight: bold;
+            backdrop-filter: blur(4px);
+            animation: shake 0.5s ease;
+            width: 90%;
+            margin-left: auto;
+            margin-right: auto;
+            word-wrap: break-word;  /* Prevents text from going out of bounds */
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .no-message.show {
+            display: block;
+        }
+
+        .small-note {
+            margin-top: 20px;
+            font-size: 24px;
+            color: #9370db;
+            font-style: italic;
+        }
+
+        .pew-pew {
+            font-size: 45px;
+            display: inline-block;
+            animation: spin 3s infinite;
+            margin-bottom: 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(20deg); }
+            75% { transform: rotate(-20deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        /* FIXED: Container for everything to ensure proper spacing */
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            min-height: 100vh;
+            padding: 20px 0;
+            position: relative;
+            z-index: 100;
+        }
+
+        /* Make text responsive on small screens */
+        @media (max-width: 600px) {
+            .card {
+                padding: 30px 20px;
+            }
+            .yay {
+                font-size: 40px;
+            }
+            .valentine-question {
+                font-size: 30px;
+            }
+            .btn {
+                padding: 15px 35px;
+                font-size: 25px;
+            }
+            .no-message {
+                font-size: 22px;
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="tulipRain" class="tulip-rain-container"></div>
+
+    <!-- FIXED: Added container for proper layout -->
+    <div class="main-container">
+        <div class="card">
+            <div class="yay">
+                Yayyyy you said yes!!! 💜
+            </div>
+
+            <div class="heart-decoration">
+                🌷🌷🌷
+            </div>
+
+            <div class="valentine-question">
+                Sooo,, since it's Valentines Day today<br>
+                I wanted to ask,<br>
+                <span style="font-size: 50px; color: #8a2be2;">Will you Be My Valentine??</span>
+            </div>
+
+            <div class="buttons">
+                <button class="btn btn-yes" onclick="window.location.href='final-yes-page.html'">YES 💜</button>
+                <button class="btn btn-no" onclick="showNoMessage()">NO 😒</button>
+            </div>
+
+            <!-- FIXED: Message now appears here and you can scroll to see it! -->
+            <div id="noMessage" class="no-message">
+                <div class="pew-pew"></div>
+                I know I know you have your pew pew..<br>
+                But did he send you something like this??<br>
+                <span style="font-size: 45px; display: block; margin: 15px 0;"> No nehh.. 😎</span>
+                so just click yes..<br>
+                <span style="font-size: 45px; display: block; margin: 15px 0;">👉💜👈</span>
+                <div class="small-note">(or else 🔫🔫🔫🔫)</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function createTulipRain() {
+            const container = document.getElementById('tulipRain');
+
+            const tulips = ['🌷', '🌸', '🌹', '🌷', '🌸', '💐', '🌼', '🌸', '🪻', '🌷'];
+            const sizes = ['tulip-small', 'tulip-medium', 'tulip-large'];
+            const colors = ['tulip-purple-light', 'tulip-purple', 'tulip-purple-dark', 'tulip-pink'];
+
+            for (let i = 0; i < 60; i++) {
+                createTulip();
+            }
+
+            setInterval(createTulip, 300);
+
+            function createTulip() {
+                const tulip = document.createElement('div');
+                tulip.className = 'falling-tulip';
+                tulip.innerHTML = tulips[Math.floor(Math.random() * tulips.length)];
+                tulip.classList.add(sizes[Math.floor(Math.random() * sizes.length)]);
+                tulip.classList.add(colors[Math.floor(Math.random() * colors.length)]);
+                tulip.style.left = Math.random() * 100 + '%';
+                tulip.style.animationDelay = Math.random() * -20 + 's';
+                tulip.style.animationDuration = (Math.random() * 9 + 6) + 's';
+                container.appendChild(tulip);
+
+                setTimeout(() => {
+                    tulip.remove();
+                }, 20000);
+            }
+        }
+
+        function showNoMessage() {
+            const noMessage = document.getElementById('noMessage');
+            noMessage.classList.add('show');
+
+            // FIXED: Automatically scroll to show the message!
+            noMessage.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            });
+
+            // Extra tulips for clicking NO 😂
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => {
+                    const container = document.getElementById('tulipRain');
+                    const extraTulip = document.createElement('div');
+                    extraTulip.className = 'falling-tulip tulip-large';
+                    extraTulip.innerHTML = '🌷💜';
+                    extraTulip.style.left = Math.random() * 100 + '%';
+                    extraTulip.style.animationDuration = '3s';
+                    container.appendChild(extraTulip);
+                    setTimeout(() => extraTulip.remove(), 4000);
+                }, i * 100);
+            }
+        }
+
+        window.onload = function() {
+            createTulipRain();
+        };
+    </script>
+</body>
+</html>
